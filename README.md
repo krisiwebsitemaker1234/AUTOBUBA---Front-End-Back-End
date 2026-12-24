@@ -16,6 +16,7 @@ Car sales and rental website (plain PHP + MySQL) with an admin dashboard.
 | `js/components/` | Small scripts used by several pages |
 | `css/vendor/`, `js/vendor/` | Third-party libraries (Bootstrap, jQuery, ...). Don't edit. |
 | `fonts/`, `img/`, `uploads/` | Fonts, images, user uploads |
+| `uploads/licenses/` | Driver's licenses. Private: its `.htaccess` blocks all web access, so keep that file |
 | `sass/` | Original theme source |
 | `Source/` | Original library downloads (not used by the site) |
 | `sql/` | Database structure (no accounts; create an admin user yourself) |
@@ -24,7 +25,7 @@ The dashboard in `car-dashboard/` follows the same idea: pages at its root, PHP 
 `includes/`, and `assets/css` and `assets/js` split into `pages/` and `components/`.
 Its shared parts are `includes/head.php`, `sidebar.php`, `topnav.php` and `scripts.php`, and its
 shared design is `car-dashboard/assets/css/theme.css`. Menu items are listed at the top of `sidebar.php`.
-It has its own database settings in `car-dashboard/includes/config.php`.
+It uses the same database login as the website, from `config.local.php` in the project root.
 
 ## Conventions
 
