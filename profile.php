@@ -83,103 +83,39 @@ $address = htmlspecialchars($user['address'] ?? '', ENT_QUOTES, 'UTF-8');
 $role = htmlspecialchars($user['role'] ?? 'Member', ENT_QUOTES, 'UTF-8');
 $memberSince = htmlspecialchars($user['created_at'] ?? 'Not available', ENT_QUOTES, 'UTF-8');
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QUOLYWHEELS - My Profile</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #dc3545;
-            --secondary-color: #6c757d;
-        }
-        
-        .profile-header {
-            background: linear-gradient(135deg, var(--primary-color), #c82333);
-            color: white;
-            padding: 2rem 0;
-        }
-        
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .profile-card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-top: -50px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
-        }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-        
-        .btn-primary:hover {
-            background-color: #c82333;
-            border-color: #bd2130;
-        }
-        
-        .alert {
-            border-radius: 10px;
-            border: none;
-        }
-    </style>
+    <?php
+    $page_title = 'My Profile';
+    $page_css = 'profile';
+    include 'includes/head.php';
+    ?>
 </head>
-<body class="bg-light">
-    <!-- Profile Header -->
-    <div class="profile-header">
+<body>
+    <?php $active_page = ''; include 'includes/header.php'; ?>
+    <?php
+    $banner_title = 'My Profile';
+    include 'includes/page-banner.php';
+    ?>
+
+    <main class="site-main page-profile">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-auto">
+            <div class="site-card site-card--narrow">
+                <div class="profile-summary">
                     <?php if (!empty($user['profile_image'])): ?>
                         <img src="<?= htmlspecialchars($user['profile_image']) ?>" alt="Profile" class="profile-avatar">
                     <?php else: ?>
-                        <div class="profile-avatar d-flex align-items-center justify-content-center bg-white bg-opacity-25">
-                            <i class="fa-solid fa-user fa-3x text-white"></i>
+                        <div class="profile-avatar d-flex align-items-center justify-content-center ">
+                            <i class="fa-solid fa-user fa-3x "></i>
                         </div>
                     <?php endif; ?>
+                    <div>
+                        <h2><?= htmlspecialchars($user['full_name'] ?: $user['username']) ?></h2>
+                        <p><?= htmlspecialchars($user['email']) ?></p>
+                    </div>
+                    <a href="settings.php" class="btn btn-outline-danger"><i class="fa-solid fa-cog me-2"></i>Settings</a>
                 </div>
-                <div class="col">
-                    <h1 class="mb-1"><?= htmlspecialchars($user['full_name'] ?: $user['username']) ?></h1>
-                    <p class="mb-0 opacity-75"><?= htmlspecialchars($user['email']) ?></p>
-                    <span class="badge bg-light text-dark mt-2"><?= ucfirst($user['role']) ?></span>
-                </div>
-                <div class="col-auto">
-                    <a href="index.php" class="btn btn-light">
-                        <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Profile Content -->
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="card profile-card">
-                <div class="card-body p-4">
-                    <h3 class="card-title mb-4">
-                        <i class="fa-solid fa-user-edit me-2 text-primary"></i>Edit Profile
-                    </h3>
 
                     <?php if (!empty($message)): ?>
                         <div class="alert alert-<?= $message_type == 'success' ? 'success' : 'danger' ?> alert-dismissible fade show">
@@ -239,10 +175,12 @@ $memberSince = htmlspecialchars($user['created_at'] ?? 'Not available', ENT_QUOT
                             </button>
                         </div>
                     </form>
-                </div>
             </div>
         </div>
-    </div>
-</div>
+    </main>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'includes/footer.php'; ?>
+
+    <?php include 'includes/scripts.php'; ?>
+</body>
+</html>

@@ -21,7 +21,7 @@ function initPriceRangeSliders() {
 
   // Rental form price slider
   const rentPriceRange = document.getElementById("rentPriceRange")
-  if (rentPriceRange) {
+  if (rentPriceRange && !rentPriceRange.noUiSlider) {
     noUiSlider.create(rentPriceRange, {
       start: [0, 100000],
       connect: true,
@@ -43,7 +43,7 @@ function initPriceRangeSliders() {
 
   // Buy form price slider
   const buyPriceRange = document.getElementById("buyPriceRange")
-  if (buyPriceRange) {
+  if (buyPriceRange && !buyPriceRange.noUiSlider) {
     noUiSlider.create(buyPriceRange, {
       start: [0, 100000],
       connect: true,

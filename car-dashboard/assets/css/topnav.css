@@ -163,8 +163,8 @@
 
 @keyframes pulse {
     0% { transform: scale(1); background-color: #f5f7fa; }
-    30% { transform: scale(1.2); background-color: rgba(230, 57, 70, 0.2); }
-    60% { transform: scale(1.1); background-color: rgba(230, 57, 70, 0.1); }
+    30% { transform: scale(1.2); background-color: rgba(220, 53, 69, 0.2); }
+    60% { transform: scale(1.1); background-color: rgba(220, 53, 69, 0.1); }
     100% { transform: scale(1); background-color: #f5f7fa; }
 }
 
@@ -238,7 +238,7 @@
 }
 
 .notification-header button:hover {
-    background-color: rgba(230, 57, 70, 0.1);
+    background-color: rgba(220, 53, 69, 0.1);
 }
 
 .notification-list {
@@ -266,7 +266,7 @@
 }
 
 .notification-item.unread {
-    background-color: rgba(230, 57, 70, 0.05);
+    background-color: rgba(220, 53, 69, 0.05);
     position: relative;
 }
 

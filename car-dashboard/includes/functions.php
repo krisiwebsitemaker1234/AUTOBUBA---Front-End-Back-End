@@ -174,7 +174,7 @@ function getDueRentals() {
  * @param int $months Number of months to retrieve (default 12)
  * @return array
  */
-function getSalesChartData(PDO $db = null, int $months = 12): array {
+function getSalesChartData(?PDO $db = null, int $months = 12): array {
     try {
         // Use the provided DB connection or get one from your DB class
         $pdo = $db ?: DB::getInstance()->getConnection();
@@ -367,7 +367,7 @@ function deleteEvent($id) {
  */
 function getEventColor($type) {
     $colors = [
-        'test_drive' => '#e11d48',  // Pink
+        'test_drive' => '#dc3545',  // Pink
         'service' => '#3b82f6',     // Blue
         'follow_up' => '#8b5cf6'    // Purple
     ];

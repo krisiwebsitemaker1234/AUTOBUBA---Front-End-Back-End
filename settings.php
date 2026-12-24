@@ -152,229 +152,24 @@ function is_selected($value, $current, $default = 'UTC') {
     return $value === $current ? 'selected' : '';
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QUOLYWHEELS - Settings</title>
-    <link rel="icon" href="img/quolywheels logo.png" type="image/png">
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f8f9fa;
-        }
-
-        .header-section {
-            background: linear-gradient(135deg, #d90429, #c82333);
-            color: white;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
-        }
-
-        .settings-card {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-
-        .card-header {
-            background: #f8f9fa;
-            border-bottom: 1px solid #dee2e6;
-            padding: 1.5rem;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .card-body {
-            padding: 2rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            font-weight: 500;
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-control {
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            padding: 12px 15px;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus {
-            border-color: #d90429;
-            box-shadow: 0 0 0 3px rgba(217, 4, 41, 0.1);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #d90429, #c82333);
-            border: none;
-            padding: 12px 30px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
-        }
-
-        .avatar-section {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .current-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #d90429;
-            margin-bottom: 1rem;
-        }
-
-        .avatar-placeholder {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            color: #dee2e6;
-            border: 4px solid #d90429;
-            margin: 0 auto 1rem;
-        }
-
-        .file-input-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        .file-input {
-            position: absolute;
-            opacity: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-        }
-
-        .file-input-label {
-            background: #d90429;
-            color: white;
-            padding: 8px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .file-input-label:hover {
-            background: #c82333;
-        }
-
-        .back-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .back-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            color: white;
-        }
-
-        .nav-tabs {
-            border-bottom: 2px solid #dee2e6;
-            margin-bottom: 2rem;
-        }
-
-        .nav-tabs .nav-link {
-            border: none;
-            color: #666;
-            font-weight: 500;
-            padding: 1rem 1.5rem;
-            border-radius: 0;
-            border-bottom: 3px solid transparent;
-        }
-
-        .nav-tabs .nav-link.active {
-            color: #d90429;
-            background: none;
-            border-bottom-color: #d90429;
-        }
-
-        .password-strength {
-            margin-top: 0.5rem;
-        }
-
-        .strength-bar {
-            height: 4px;
-            border-radius: 2px;
-            background: #e9ecef;
-            overflow: hidden;
-        }
-
-        .strength-fill {
-            height: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .strength-weak { background: #dc3545; width: 25%; }
-        .strength-fair { background: #ffc107; width: 50%; }
-        .strength-good { background: #17a2b8; width: 75%; }
-        .strength-strong { background: #28a745; width: 100%; }
-
-        @media (max-width: 768px) {
-            .card-body {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'Settings';
+    $page_css = 'settings';
+    include 'includes/head.php';
+    ?>
 </head>
 <body>
-    <!-- Header Section -->
-    <div class="header-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h2 class="mb-1">Account Settings</h2>
-                    <p class="mb-0 opacity-75">Manage your account preferences and security</p>
-                </div>
-                <div class="col-md-4 text-md-end">
-                    <a href="index.php" class="back-btn">
-                        <i class="fas fa-arrow-left me-2"></i>Back to Home
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <?php $active_page = ''; include 'includes/header.php'; ?>
+    <?php
+    $banner_title = 'Account Settings';
+    $banner_text = 'Manage your account preferences and security';
+    include 'includes/page-banner.php';
+    ?>
 
-    <!-- Main Content -->
+    <main class="site-main page-settings">
     <div class="container">
         <?php if (!empty($success_message)): ?>
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -555,83 +350,11 @@ function is_selected($value, $current, $default = 'UTC') {
             </div>
         </div>
     </div>
+    </main>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        // Password strength checker
-        document.getElementById('new_password').addEventListener('input', function() {
-            const password = this.value;
-            const strengthFill = document.getElementById('strengthFill');
-            const strengthText = document.getElementById('strengthText');
-            
-            let strength = 0;
-            let text = '';
-            
-            if (password.length >= 6) strength++;
-            if (password.match(/[a-z]/)) strength++;
-            if (password.match(/[A-Z]/)) strength++;
-            if (password.match(/[0-9]/)) strength++;
-            if (password.match(/[^a-zA-Z0-9]/)) strength++;
-            
-            strengthFill.className = 'strength-fill';
-            
-            switch(strength) {
-                case 0:
-                case 1:
-                    strengthFill.classList.add('strength-weak');
-                    text = 'Weak';
-                    break;
-                case 2:
-                    strengthFill.classList.add('strength-fair');
-                    text = 'Fair';
-                    break;
-                case 3:
-                case 4:
-                    strengthFill.classList.add('strength-good');
-                    text = 'Good';
-                    break;
-                case 5:
-                    strengthFill.classList.add('strength-strong');
-                    text = 'Strong';
-                    break;
-            }
-            
-            strengthText.textContent = text;
-        });
+    <?php include 'includes/footer.php'; ?>
 
-        // Password confirmation
-        document.getElementById('confirm_password').addEventListener('input', function() {
-            const password = document.getElementById('new_password').value;
-            const confirm = this.value;
-            
-            if (confirm && password !== confirm) {
-                this.style.borderColor = '#dc3545';
-            } else if (confirm) {
-                this.style.borderColor = '#28a745';
-            }
-        });
-
-        // File input preview
-        document.getElementById('profile_image').addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const avatar = document.querySelector('.current-avatar, .avatar-placeholder');
-                    if (avatar.tagName === 'IMG') {
-                        avatar.src = e.target.result;
-                    } else {
-                        const img = document.createElement('img');
-                        img.src = e.target.result;
-                        img.className = 'current-avatar';
-                        avatar.parentNode.replaceChild(img, avatar);
-                    }
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="js/pages/settings.js"></script>
 </body>
 </html>

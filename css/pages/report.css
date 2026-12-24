@@ -1,0 +1,120 @@
+.page-report .report-form {
+    margin-top: 30px;
+}
+
+.page-report .form-group {
+    margin-bottom: 25px;
+}
+
+.page-report .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 1rem;
+}
+
+.page-report .form-group input,
+.page-report .form-group select,
+.page-report .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #ced4da;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    background: #fff;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.page-report .form-group input:focus,
+.page-report .form-group select:focus,
+.page-report .form-group textarea:focus {
+    border-color: var(--primary-color);
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.page-report .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.page-report .success-message {
+    background: linear-gradient(135deg, var(--success-color), #20c997);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: slideInDown 0.5s ease;
+}
+
+.page-report .error-message {
+    background: linear-gradient(135deg, var(--error-color), #c82333);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: slideInDown 0.5s ease;
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form validation styles */
+.page-report .form-group.error input,
+.page-report .form-group.error select,
+.page-report .form-group.error textarea {
+    border-color: var(--error-color);
+    background-color: #fff5f5;
+}
+
+.page-report .form-group .error-text {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.page-report .form-group.error .error-text {
+    display: block;
+}
+
+/* Loading spinner */
+.page-report .spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .page-report .form-group input,
+    .page-report .form-group select,
+    .page-report .form-group textarea {
+        padding: 12px 15px;
+    }
+}

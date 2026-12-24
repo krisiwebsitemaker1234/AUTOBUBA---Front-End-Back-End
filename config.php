@@ -2,13 +2,15 @@
 session_start();
 
 // Database configuration
-$servername = "localhost";
-$username = "u208951792_usr_FXS6WN2t";  // Your database username
-$password = '';      // Your database password
-$dbname = "u208951792_db_FXS6WN2t";  // Using your actual database name
+if (!is_file(__DIR__ . '/config.local.php')) {
+    http_response_code(500);
+    die('Missing config.local.php. Copy config.local.example.php and fill in the database login.');
+}
+$db_config = require __DIR__ . '/config.local.php';
 
 // Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = new mysqli($db_config['host'], $db_config['username'], $db_config['password'], $db_config['database']);
+unset($db_config);
 
 // Check connection
 if ($conn->connect_error) {

@@ -1,7 +1,7 @@
 /* ===== Base Styles ===== */
 :root {
-  --primary: #e63946;        /* Red primary color */
-  --primary-dark: #d32f2f;   /* Darker red for hover states */
+  --primary: #dc3545;        /* Red primary color */
+  --primary-dark: #c82333;   /* Darker red for hover states */
   --secondary: #457b9d;      /* Complementary blue */
   --accent: #1d3557;         /* Dark blue for contrast */
   --light: #f8f9fa;
@@ -274,7 +274,7 @@ body {
 }
 
 .table-hover tbody tr:hover {
-  background-color: rgba(225, 29, 72, 0.05);
+  background-color: rgba(220, 53, 69, 0.05);
 }
 
 /* Progress bars */
@@ -398,7 +398,7 @@ canvas#salesChart {
 }
 
 .table-hover tbody tr:hover {
-  background-color: rgba(230, 57, 70, 0.05);
+  background-color: rgba(220, 53, 69, 0.05);
 }
 
 /* ===== Status Badges ===== */
@@ -439,8 +439,8 @@ canvas#salesChart {
 }
 
 #calendar-mini .event-test_drive {
-  background-color: rgba(230, 57, 70, 0.85);
-  border-color: #e63946;
+  background-color: rgba(220, 53, 69, 0.85);
+  border-color: #dc3545;
 }
 
 #calendar-mini .event-service {

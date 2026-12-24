@@ -216,225 +216,13 @@ ob_end_flush();
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sales Management | <?= htmlspecialchars(SITE_NAME) ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Custom responsive styles */
-        .dashboard {
-            display: flex;
-            flex-direction: row;
-            min-height: 100vh;
-        }
-        
-        .main-content {
-            flex: 1;
-            overflow-x: hidden;
-        }
-        
-        .content {
-            padding: 20px;
-        }
-        
-        /* Responsive table */
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        /* Mobile styles */
-        @media (max-width: 991px) {
-            .dashboard {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100% !important;
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100%;
-                z-index: 1050;
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-            
-            .sidebar.show {
-                transform: translateX(0);
-            }
-            
-            .main-content {
-                margin-left: 0 !important;
-            }
-        }
-        
-        /* Table responsive styles */
-        @media (max-width: 767px) {
-            .table-responsive table {
-                min-width: 900px;
-            }
-            
-            .btn-group {
-                display: flex;
-                flex-direction: row;
-                gap: 2px;
-            }
-            
-            .btn-group .btn {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.875rem;
-            }
-        }
-        
-        /* Form responsive styles */
-        @media (max-width: 576px) {
-            .custom-modal-content {
-                margin: 0.5rem;
-                width: calc(100% - 1rem);
-            }
-        }
-
-        /* Custom Modal Styles - No Bootstrap Dependencies */
-        .custom-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .custom-modal.show {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .custom-modal-content {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            width: 90%;
-            max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideIn 0.3s ease;
-            position: relative;
-        }
-
-        .custom-modal-header {
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid #dee2e6;
-            display: flex;
-            justify-content: between;
-            align-items: center;
-        }
-
-        .custom-modal-header.bg-danger {
-            background-color: #dc3545 !important;
-            color: white;
-        }
-
-        .custom-modal-header.bg-primary {
-            background-color: #0d6efd !important;
-            color: white;
-        }
-
-        .custom-modal-body {
-            padding: 1.5rem;
-        }
-
-        .custom-modal-footer {
-            padding: 1rem 1.5rem;
-            border-top: 1px solid #dee2e6;
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .custom-modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: white;
-            z-index: 10;
-        }
-
-        .custom-modal-close:hover {
-            opacity: 0.7;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { 
-                opacity: 0;
-                transform: translateY(-50px) scale(0.9);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .table-hover tbody tr:hover { 
-            background-color: rgba(255, 77, 77, 0.05); 
-        }
-
-        /* Prevent body scroll when modal is open */
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        /* Responsive button adjustments */
-        @media (max-width: 576px) {
-            .custom-modal-footer {
-                flex-direction: column;
-            }
-            
-            .custom-modal-footer .btn {
-                width: 100%;
-                margin-bottom: 0.5rem;
-            }
-            
-            .custom-modal-footer .btn:last-child {
-                margin-bottom: 0;
-            }
-        }
-
-        /* Header responsive adjustments */
-        @media (max-width: 768px) {
-            .d-flex.justify-content-between.align-items-center {
-                flex-direction: column;
-                align-items: flex-start !important;
-                gap: 1rem;
-            }
-            
-            .d-flex.justify-content-between.align-items-center > div {
-                width: 100%;
-                display: flex;
-                justify-content: flex-start;
-                flex-wrap: wrap;
-                gap: 0.5rem;
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'Sales Management';
+    $page_css = 'sales';
+    include 'includes/head.php';
+    ?>
 </head>
-<body class="bg-light">
+<body>
     <div class="dashboard">
         <?php include 'includes/sidebar.php'; ?>
         
@@ -442,12 +230,13 @@ ob_end_flush();
             <?php include 'includes/topnav.php'; ?>
 
             <div class="content">
-                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-                    <h1 class="h3 mb-0 text-danger"><i class="fas fa-receipt me-2"></i> Sales Management</h1>
+                <div class="page-header">
                     <div>
-                        <button class="btn btn-danger" onclick="openModal('addSaleModal')">
-                            <i class="fas fa-plus me-2"></i> Add Sale
-                        </button>
+                        <h1><i class="fas fa-receipt"></i>Sales Management</h1>
+                        <p>Add and update sales</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openModal('addSaleModal')"><i class="fas fa-plus me-2"></i>Add Sale</button>
                     </div>
                 </div>
 
@@ -487,7 +276,7 @@ ob_end_flush();
                         <?php else: ?>
                             <div class="table-responsive">
                                 <table class="table table-hover mb-0">
-                                    <thead class="table-danger">
+                                    <thead class="table-light">
                                         <tr>
                                             <th>Date</th>
                                             <th>Customer</th>
@@ -544,7 +333,7 @@ ob_end_flush();
     <!-- Custom Add Sale Modal -->
     <div id="addSaleModal" class="custom-modal">
         <div class="custom-modal-content">
-            <div class="custom-modal-header bg-danger">
+            <div class="custom-modal-header">
                 <h5><i class="fas fa-plus me-2"></i>New Sale</h5>
                 <button class="custom-modal-close" onclick="closeModal('addSaleModal')">&times;</button>
             </div>
@@ -635,7 +424,7 @@ ob_end_flush();
     <!-- Custom Edit Sale Modal -->
     <div id="editSaleModal" class="custom-modal">
         <div class="custom-modal-content">
-            <div class="custom-modal-header bg-primary">
+            <div class="custom-modal-header">
                 <h5><i class="fas fa-edit me-2"></i>Edit Sale</h5>
                 <button class="custom-modal-close" onclick="closeModal('editSaleModal')">&times;</button>
             </div>
@@ -713,179 +502,8 @@ ob_end_flush();
         </div>
     </div>
 
-    <!-- Only load Bootstrap JS for other components, not modals -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'includes/scripts.php'; ?>
     
-    <script>
-    // Custom Modal System - No Bootstrap Dependencies
-    
-    function openModal(modalId) {
-        console.log('Opening modal:', modalId);
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            document.body.classList.add('modal-open');
-            modal.classList.add('show');
-            
-            // Focus first input
-            setTimeout(() => {
-                const firstInput = modal.querySelector('input, select, textarea');
-                if (firstInput) firstInput.focus();
-            }, 100);
-        }
-    }
-    
-    function closeModal(modalId) {
-        console.log('Closing modal:', modalId);
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('show');
-            document.body.classList.remove('modal-open');
-        }
-    }
-    
-    function openEditModal(saleData) {
-        console.log('Opening edit modal with data:', saleData);
-        
-        // Populate form fields
-        document.getElementById('edit_sale_id').value = saleData.id;
-        document.getElementById('edit_customer_id').value = saleData.customer_id;
-        document.getElementById('edit_vehicle_id').value = saleData.vehicle_id;
-        document.getElementById('edit_sale_date').value = saleData.sale_date;
-        document.getElementById('edit_sale_price').value = parseFloat(saleData.sale_price).toFixed(2);
-        document.getElementById('edit_city').value = saleData.city || '';
-        document.getElementById('edit_state').value = saleData.state || '';
-        document.getElementById('edit_zip').value = saleData.zip || '';
-        document.getElementById('edit_payment_method').value = saleData.payment_method;
-
-        // Handle vehicle dropdown
-        const vehicleSelect = document.getElementById('edit_vehicle_id');
-        Array.from(vehicleSelect.options).forEach(option => {
-            if (option.value == saleData.vehicle_id) {
-                option.selected = true;
-                option.disabled = false;
-            } else if (option.dataset.sold === 'true') {
-                option.disabled = true;
-            } else {
-                option.disabled = false;
-            }
-        });
-        
-        openModal('editSaleModal');
-    }
-    
-    // Close modal when clicking outside
-    document.addEventListener('click', function(e) {
-        if (e.target.classList.contains('custom-modal')) {
-            const modalId = e.target.id;
-            closeModal(modalId);
-        }
-    });
-    
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const openModal = document.querySelector('.custom-modal.show');
-            if (openModal) {
-                closeModal(openModal.id);
-            }
-        }
-    });
-    
-    // Handle edit form submission
-    document.getElementById('editSaleForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitBtn = document.getElementById('editSubmitBtn');
-        const originalText = submitBtn.innerHTML;
-        
-        try {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
-            
-            const formData = new FormData(this);
-            
-            const response = await fetch(window.location.href, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            
-            const data = await response.json();
-            
-            if (!data.success) {
-                throw new Error(data.error || 'Unknown error occurred');
-            }
-            
-            // Close modal
-            closeModal('editSaleModal');
-            
-            // Show success message
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-success alert-dismissible fade show';
-            alertDiv.innerHTML = `
-                Sale updated successfully!
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.querySelector('.content').insertBefore(alertDiv, document.querySelector('.card'));
-            
-            // Update table row
-            const row = document.querySelector(`tr[data-id="${data.sale.id}"]`);
-            if (row) {
-                row.cells[0].textContent = new Date(data.sale.sale_date).toLocaleDateString('en-US', { 
-                    month: 'short', day: 'numeric', year: 'numeric' 
-                });
-                row.cells[1].textContent = data.sale.customer_name;
-                row.cells[2].textContent = data.vehicle;
-                row.cells[3].textContent = data.sale.city || 'N/A';
-                row.cells[4].textContent = data.sale.state || 'N/A';
-                row.cells[5].textContent = data.sale.zip || 'N/A';
-                row.cells[6].textContent = `$${parseFloat(data.sale.sale_price).toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-                row.cells[7].textContent = data.sale.payment_method.charAt(0).toUpperCase() + 
-                                        data.sale.payment_method.slice(1);
-            }
-            
-            // Auto-dismiss alert after 3 seconds
-            setTimeout(() => {
-                if (alertDiv.parentNode) {
-                    alertDiv.remove();
-                }
-            }, 3000);
-            
-        } catch (error) {
-            console.error('Error:', error);
-            alert(`Operation failed: ${error.message}`);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    });
-    
-    // Search functionality
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) {
-        searchInput.addEventListener('keyup', function() {
-            const searchTerm = this.value.toLowerCase();
-            const tableRows = document.querySelectorAll('tbody tr');
-            
-            tableRows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                if (text.includes(searchTerm)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        });
-    }
-    
-    console.log('Custom modal system loaded successfully');
-    </script>
+    <script src="assets/js/pages/sales.js"></script>
 </body>
 </html>

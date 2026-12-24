@@ -1,0 +1,171 @@
+/* About Page Specific Styles */
+.about-hero {
+    background: var(--brand);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.about-section {
+    padding: 80px 0;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--brand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 30px;
+}
+
+.stats-section {
+    background: #f8f9fa;
+    padding: 80px 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--brand);
+    margin-bottom: 10px;
+}
+
+.callback-section {
+    background: var(--brand);
+    color: white;
+    padding: 80px 0;
+}
+
+.callback-form {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    color: #333;
+}
+
+.testimonial-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    height: 100%;
+}
+
+.testimonial-rating {
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 60px 0;
+    }
+
+    .feature-card {
+        padding: 30px 20px;
+    }
+
+    .stat-number {
+        font-size: 36px;
+    }
+
+    .callback-form {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 575px) {
+    .about-section {
+        padding: 40px 0;
+    }
+
+    .feature-card {
+        padding: 25px 15px;
+    }
+
+    .callback-form {
+        padding: 20px;
+    }
+}
+
+/* Target the image container in the about section */
+.about-section .col-lg-6:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+/* Style the image itself */
+.about-section .col-lg-6:last-child img {
+    max-height: 400px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Add hover effect */
+.about-section .col-lg-6:last-child img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .about-section .col-lg-6:last-child {
+        min-height: 300px;
+        margin-top: 30px;
+    }
+
+    .about-section .col-lg-6:last-child img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-section .col-lg-6:last-child {
+        min-height: 250px;
+        margin-top: 20px;
+    }
+
+    .about-section .col-lg-6:last-child img {
+        max-height: 250px;
+        width: 80%;
+    }
+}
+
+/* Alternative approach using flexbox for the entire row */
+.about-section .row.align-items-center {
+    min-height: 500px;
+}
+
+.about-section .row.align-items-center .col-lg-6 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

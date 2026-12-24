@@ -1,0 +1,4 @@
+# Private: never commit
+config.local.php
+uploads/licenses/
+*.local.sql

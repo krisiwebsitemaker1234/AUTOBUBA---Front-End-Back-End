@@ -321,81 +321,11 @@ $vehicles = getVehicles();
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Inventory | <?= SITE_NAME ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        /* Custom responsive styles */
-        .dashboard {
-            display: flex;
-            flex-direction: row;
-            min-height: 100vh;
-        }
-        
-        .main-content {
-            flex: 1;
-            overflow-x: hidden;
-        }
-        
-        .content {
-            padding: 20px;
-        }
-        
-        /* Responsive table */
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        /* Mobile styles */
-        @media (max-width: 991px) {
-            .dashboard {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100% !important;
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100%;
-                z-index: 1050;
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-            
-            .sidebar.show {
-                transform: translateX(0);
-            }
-            
-            .main-content {
-                margin-left: 0 !important;
-            }
-        }
-        
-        /* Table responsive styles */
-        @media (max-width: 767px) {
-            .table-responsive table {
-                min-width: 800px;
-            }
-            
-            .action-buttons {
-                display: flex;
-                flex-direction: row;
-                gap: 5px;
-            }
-        }
-        
-        /* Form responsive styles */
-        @media (max-width: 576px) {
-            .modal-dialog {
-                margin: 0.5rem;
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'Vehicle Inventory';
+    $page_css = 'vehicles';
+    include 'includes/head.php';
+    ?>
 </head>
 <body>
 
@@ -406,16 +336,14 @@ $vehicles = getVehicles();
             <?php include 'includes/topnav.php'; ?>
 
             <div class="content">
-                <div class="page-header mb-4">
-                    <h1 class="mb-1">Vehicle Inventory</h1>
-                    <p class="text-muted">Manage your vehicle listings</p>
-                    <div class="mt-3 d-flex flex-wrap gap-2">
-                        <a href="all_vehicles.php" class="btn btn-primary">
-                            <i class="fas fa-car me-2"></i>View All Vehicles
-                        </a>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
-                            <i class="fas fa-plus me-2"></i>Add Vehicle
-                        </button>
+                <div class="page-header">
+                    <div>
+                        <h1><i class="fas fa-car"></i>Vehicle Inventory</h1>
+                        <p>Manage your vehicle listings</p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="all_vehicles.php" class="btn btn-outline-primary"><i class="fas fa-car me-2"></i>View All Vehicles</a>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal"><i class="fas fa-plus me-2"></i>Add Vehicle</button>
                     </div>
                 </div>
 
@@ -492,7 +420,7 @@ $vehicles = getVehicles();
                                         <td><?= htmlspecialchars($vehicle['fuel_type'] ?? 'N/A') ?></td>
                                         <td>
                                             <div class="action-buttons">
-                                                <button class="btn btn-sm btn-warning edit-btn" 
+                                                <button class="btn btn-sm btn-outline-primary edit-btn" 
                                                         data-bs-toggle="modal" 
                                                         data-bs-target="#editVehicleModal"
                                                         data-id="<?= $vehicle['id'] ?>"
@@ -511,7 +439,7 @@ $vehicles = getVehicles();
                                                 </button>
                                                 <form method="POST" class="d-inline">
                                                     <input type="hidden" name="vehicle_id" value="<?= $vehicle['id'] ?>">
-                                                    <button type="submit" name="delete_vehicle" class="btn btn-sm btn-danger" 
+                                                    <button type="submit" name="delete_vehicle" class="btn btn-sm btn-outline-danger" 
                                                             onclick="return confirm('Are you sure?')">
                                                         <i class="fas fa-trash"></i>
                                                     </button>
@@ -697,7 +625,7 @@ $vehicles = getVehicles();
                         <div class="mb-3">
                             <label class="form-label">Current Image</label>
                             <div class="text-center mb-2">
-                                <img id="currentImagePreview" src="/placeholder.svg" class="img-fluid mb-2" style="max-height: 150px; display: none;">
+                                <img id="currentImagePreview" src="../img/car placeholder.webp" class="img-fluid mb-2" style="max-height: 150px; display: none;">
                             </div>
                             <input type="file" class="form-control" name="image" accept="image/*">
                         </div>
@@ -715,72 +643,7 @@ $vehicles = getVehicles();
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Edit vehicle modal handler
-        document.querySelectorAll('.edit-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const modal = document.querySelector('#editVehicleModal');
-                
-                // Populate all edit form fields
-                modal.querySelector('#edit_vehicle_id').value = this.dataset.id;
-                modal.querySelector('[name="make"]').value = this.dataset.make;
-                modal.querySelector('[name="model"]').value = this.dataset.model;
-                modal.querySelector('[name="year"]').value = this.dataset.year;
-                modal.querySelector('[name="price"]').value = this.dataset.price;
-                modal.querySelector('[name="mileage"]').value = this.dataset.mileage;
-                modal.querySelector('[name="color"]').value = this.dataset.color;
-                modal.querySelector('[name="vin"]').value = this.dataset.vin;
-                modal.querySelector('[name="fuel_type"]').value = this.dataset.fuel_type;
-                modal.querySelector('[name="body_style"]').value = this.dataset.body_style;
-                modal.querySelector('[name="description"]').value = this.dataset.description;
-                
-                // Handle image preview
-                const imgPreview = modal.querySelector('#currentImagePreview');
-                if(this.dataset.image && this.dataset.image !== 'img/cars/default.jpg') {
-                    imgPreview.src = '../' + this.dataset.image;
-                    imgPreview.style.display = 'block';
-                } else {
-                    imgPreview.style.display = 'none';
-                }
-            });
-        });
-
-        // Add vehicle form reset handler
-        document.getElementById('addVehicleModal').addEventListener('show.bs.modal', function () {
-            this.querySelector('form').reset();
-        });
-
-        // Prevent form submission if invalid (for both forms)
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                if (!this.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                this.classList.add('was-validated');
-            }, false);
-        });
-        
-        // Search functionality
-        const searchInput = document.getElementById('searchInput');
-        if (searchInput) {
-            searchInput.addEventListener('keyup', function() {
-                const searchTerm = this.value.toLowerCase();
-                const tableRows = document.querySelectorAll('tbody tr');
-                
-                tableRows.forEach(row => {
-                    const text = row.textContent.toLowerCase();
-                    if (text.includes(searchTerm)) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
-                });
-            });
-        }
-    });
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="assets/js/pages/vehicles.js"></script>
 </body>
 </html>

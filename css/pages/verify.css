@@ -1,0 +1,30 @@
+.page-verify .verify-icon {
+    margin-bottom: 1rem;
+    font-size: 4rem;
+    color: var(--brand);
+}
+
+.page-verify .verify-icon.success {
+    color: var(--success-color);
+}
+
+.page-verify .message {
+    margin-bottom: 1.5rem;
+    font-size: 1.15rem;
+}
+
+.page-verify .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.page-verify .resend-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    text-align: left;
+    background: #f8f9fa;
+    border-left: 4px solid var(--brand);
+    border-radius: var(--radius-sm);
+}

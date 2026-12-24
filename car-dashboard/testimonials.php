@@ -290,239 +290,27 @@ try {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Testimonials Management | <?= htmlspecialchars(SITE_NAME) ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Custom responsive styles */
-        .dashboard {
-            display: flex;
-            flex-direction: row;
-            min-height: 100vh;
-        }
-        
-        .main-content {
-            flex: 1;
-            overflow-x: hidden;
-            padding: 20px;
-        }
-        
-        /* Responsive table */
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        /* Mobile styles */
-        @media (max-width: 991px) {
-            .dashboard {
-                flex-direction: column;
-            }
-            
-            .sidebar {
-                width: 100% !important;
-                position: fixed;
-                top: 0;
-                left: 0;
-                height: 100%;
-                z-index: 1050;
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-            
-            .sidebar.show {
-                transform: translateX(0);
-            }
-            
-            .main-content {
-                margin-left: 0 !important;
-            }
-        }
-        
-        /* Table responsive styles */
-        @media (max-width: 767px) {
-            .table-responsive table {
-                min-width: 900px;
-            }
-            
-            .btn-group {
-                display: flex;
-                flex-direction: row;
-                gap: 2px;
-            }
-            
-            .btn-group .btn {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.875rem;
-            }
-        }
-
-        /* Custom Modal Styles */
-        .custom-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .custom-modal.show {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .custom-modal-content {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            width: 90%;
-            max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideIn 0.3s ease;
-            position: relative;
-        }
-
-        .custom-modal-header {
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid #dee2e6;
-            display: flex;
-            justify-content: between;
-            align-items: center;
-        }
-
-        .custom-modal-header.bg-danger {
-            background-color: #dc3545 !important;
-            color: white;
-        }
-
-        .custom-modal-header.bg-primary {
-            background-color: #0d6efd !important;
-            color: white;
-        }
-
-        .custom-modal-body {
-            padding: 1.5rem;
-        }
-
-        .custom-modal-footer {
-            padding: 1rem 1.5rem;
-            border-top: 1px solid #dee2e6;
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .custom-modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: white;
-            z-index: 10;
-        }
-
-        .custom-modal-close:hover {
-            opacity: 0.7;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { 
-                opacity: 0;
-                transform: translateY(-50px) scale(0.9);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .table-hover tbody tr:hover { 
-            background-color: rgba(255, 77, 77, 0.05); 
-        }
-
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        /* Testimonial image styles */
-        .testimonial-image {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        /* Rating stars */
-        .rating-stars {
-            color: #ffc107;
-        }
-
-        /* Status badge */
-        .status-badge {
-            cursor: pointer;
-        }
-
-        /* Image preview */
-        .image-preview {
-            max-width: 200px;
-            max-height: 200px;
-            border-radius: 8px;
-            margin-top: 10px;
-        }
-
-        /* File upload area */
-        .file-upload-area {
-            border: 2px dashed #dee2e6;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .file-upload-area:hover {
-            border-color: #dc3545;
-            background-color: #f8f9fa;
-        }
-
-        .file-upload-area.dragover {
-            border-color: #dc3545;
-            background-color: #fff5f5;
-        }
-    </style>
+    <?php
+    $page_title = 'Testimonials Management';
+    $page_css = 'testimonials';
+    include 'includes/head.php';
+    ?>
 </head>
-<body class="bg-light">
+<body>
     <div class="dashboard">
         <?php include 'includes/sidebar.php'; ?>
         
         <div class="main-content">
             <?php include 'includes/topnav.php'; ?>
 
-            <div class="container-fluid mt-4">
-                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-                    <h1 class="h3 mb-0 text-danger"><i class="fas fa-quote-right me-2"></i>Testimonials Management</h1>
+            <div class="content">
+                <div class="page-header">
                     <div>
-                        <button class="btn btn-danger" onclick="openModal('addTestimonialModal')">
-                            <i class="fas fa-plus me-2"></i> Add Testimonial
-                        </button>
+                        <h1><i class="fas fa-quote-right"></i>Testimonials Management</h1>
+                        <p>Choose what customers say on the website</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" onclick="openModal('addTestimonialModal')"><i class="fas fa-plus me-2"></i>Add Testimonial</button>
                     </div>
                 </div>
 
@@ -580,7 +368,7 @@ try {
                         <?php else: ?>
                             <div class="table-responsive">
                                 <table class="table table-hover mb-0">
-                                    <thead class="table-danger">
+                                    <thead class="table-light">
                                         <tr>
                                             <th>Image</th>
                                             <th>Name</th>
@@ -600,7 +388,7 @@ try {
                                                 <img src="<?= htmlspecialchars($testimonial['image_path']) ?>" 
                                                      alt="<?= htmlspecialchars($testimonial['name']) ?>" 
                                                      class="testimonial-image"
-                                                     onerror="this.src='img/testimonial/default.png'">
+                                                     onerror="this.onerror=null; this.src='assets/img/user-icon.svg'">
                                             </td>
                                             <td><?= htmlspecialchars($testimonial['name']) ?></td>
                                             <td><?= htmlspecialchars($testimonial['position'] ?: 'N/A') ?></td>
@@ -665,7 +453,7 @@ try {
             <!-- Add Testimonial Modal -->
             <div id="addTestimonialModal" class="custom-modal">
                 <div class="custom-modal-content">
-                    <div class="custom-modal-header bg-danger">
+                    <div class="custom-modal-header">
                         <h5><i class="fas fa-plus me-2"></i>Add New Testimonial</h5>
                         <button class="custom-modal-close" onclick="closeModal('addTestimonialModal')">&times;</button>
                     </div>
@@ -740,7 +528,7 @@ try {
             <!-- Edit Testimonial Modal -->
             <div id="editTestimonialModal" class="custom-modal">
                 <div class="custom-modal-content">
-                    <div class="custom-modal-header bg-primary">
+                    <div class="custom-modal-header">
                         <h5><i class="fas fa-edit me-2"></i>Edit Testimonial</h5>
                         <button class="custom-modal-close" onclick="closeModal('editTestimonialModal')">&times;</button>
                     </div>
@@ -818,215 +606,8 @@ try {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'includes/scripts.php'; ?>
     
-    <script>
-    // Custom Modal System
-    function openModal(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            document.body.classList.add('modal-open');
-            modal.classList.add('show');
-            
-            setTimeout(() => {
-                const firstInput = modal.querySelector('input, select, textarea');
-                if (firstInput) firstInput.focus();
-            }, 100);
-        }
-    }
-    
-    function closeModal(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('show');
-            document.body.classList.remove('modal-open');
-            
-            // Reset form and preview
-            const form = modal.querySelector('form');
-            if (form) form.reset();
-            
-            const preview = modal.querySelector('.image-preview');
-            if (preview) preview.style.display = 'none';
-        }
-    }
-    
-    function openEditModal(testimonialData) {
-        // Populate form fields
-        document.getElementById('edit_testimonial_id').value = testimonialData.id;
-        document.getElementById('edit_name').value = testimonialData.name;
-        document.getElementById('edit_position').value = testimonialData.position || '';
-        document.getElementById('edit_company').value = testimonialData.company || '';
-        document.getElementById('edit_rating').value = testimonialData.rating;
-        document.getElementById('edit_message').value = testimonialData.message;
-        document.getElementById('edit_is_active').checked = testimonialData.is_active == 1;
-        
-        // Show current image
-        const currentImage = document.getElementById('current_image');
-        currentImage.src = testimonialData.image_path;
-        currentImage.onerror = function() { this.src = 'img/testimonial/default.png'; };
-        
-        // Hide new image preview
-        document.getElementById('edit_image_preview').style.display = 'none';
-        
-        openModal('editTestimonialModal');
-    }
-    
-    // Image preview function
-    function previewImage(input, previewId) {
-        const preview = document.getElementById(previewId);
-        
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-                preview.style.display = 'block';
-            };
-            
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-    
-    // Close modal when clicking outside
-    document.addEventListener('click', function(e) {
-        if (e.target.classList.contains('custom-modal')) {
-            closeModal(e.target.id);
-        }
-    });
-    
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const openModal = document.querySelector('.custom-modal.show');
-            if (openModal) {
-                closeModal(openModal.id);
-            }
-        }
-    });
-    
-    // Handle edit form submission
-    document.getElementById('editTestimonialForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitBtn = document.getElementById('editSubmitBtn');
-        const originalText = submitBtn.innerHTML;
-        
-        try {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
-            
-            const formData = new FormData(this);
-            
-            const response = await fetch(window.location.href, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            
-            const data = await response.json();
-            
-            if (!data.success) {
-                throw new Error(data.error || 'Unknown error occurred');
-            }
-            
-            closeModal('editTestimonialModal');
-            
-            // Show success message and reload
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-success alert-dismissible fade show';
-            alertDiv.innerHTML = `
-                Testimonial updated successfully! Refreshing page...
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.querySelector('.container-fluid').insertBefore(alertDiv, document.querySelector('.card'));
-            
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
-            
-        } catch (error) {
-            console.error('Error:', error);
-            alert(`Operation failed: ${error.message}`);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    });
-    
-    // Table search functionality
-    document.getElementById('tableSearch').addEventListener('keyup', function() {
-        const searchTerm = this.value.toLowerCase();
-        const tableRows = document.querySelectorAll('tbody tr');
-        
-        tableRows.forEach(row => {
-            const text = row.textContent.toLowerCase();
-            if (text.includes(searchTerm)) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
-        });
-    });
-    
-    // Enhanced delete confirmation
-    function confirmDelete(event) {
-        event.preventDefault();
-        
-        const form = event.target;
-        const testimonialRow = form.closest('tr');
-        const name = testimonialRow.cells[1].textContent.trim();
-        const company = testimonialRow.cells[3].textContent.trim();
-        
-        const confirmMessage = `Are you sure you want to delete this testimonial?\\n\\nName: ${name}\\nCompany: ${company}\\n\\nThis action cannot be undone.`;
-        
-        if (confirm(confirmMessage)) {
-            const deleteBtn = form.querySelector('button[name="delete_testimonial"]');
-            const originalContent = deleteBtn.innerHTML;
-            deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-            deleteBtn.disabled = true;
-            
-            form.submit();
-        }
-        
-        return false;
-    }
-    
-    // Drag and drop functionality for file uploads
-    document.querySelectorAll('.file-upload-area').forEach(area => {
-        area.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            this.classList.add('dragover');
-        });
-        
-        area.addEventListener('dragleave', function(e) {
-            e.preventDefault();
-            this.classList.remove('dragover');
-        });
-        
-        area.addEventListener('drop', function(e) {
-            e.preventDefault();
-            this.classList.remove('dragover');
-            
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                const input = this.parentElement.querySelector('input[type="file"]');
-                input.files = files;
-                
-                // Trigger preview
-                const previewId = input.getAttribute('onchange').match(/'([^']+)'/)[1];
-                previewImage(input, previewId);
-            }
-        });
-    });
-    
-    console.log('Testimonials management system loaded successfully');
-    </script>
+    <script src="assets/js/pages/testimonials.js"></script>
 </body>
 </html>

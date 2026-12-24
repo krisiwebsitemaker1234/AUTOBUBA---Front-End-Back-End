@@ -249,299 +249,28 @@ ob_end_flush();
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Rental | <?= htmlspecialchars(SITE_NAME) ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Custom Modal Styles - No Bootstrap Dependencies */
-        .custom-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .custom-modal.show {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .custom-modal-content {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            width: 90%;
-            max-width: 800px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: slideIn 0.3s ease;
-            position: relative;
-        }
-
-        .custom-modal-header {
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid #dee2e6;
-            display: flex;
-            justify-content: between;
-            align-items: center;
-        }
-
-        .custom-modal-header.bg-info {
-            background-color: #0dcaf0 !important;
-            color: white;
-        }
-
-        .custom-modal-header.bg-primary {
-            background-color: #0d6efd !important;
-            color: white;
-        }
-
-        .custom-modal-body {
-            padding: 1.5rem;
-        }
-
-        .custom-modal-footer {
-            padding: 1rem 1.5rem;
-            border-top: 1px solid #dee2e6;
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-        }
-
-        .custom-modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: white;
-            z-index: 10;
-        }
-
-        .custom-modal-close:hover {
-            opacity: 0.7;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { 
-                opacity: 0;
-                transform: translateY(-50px) scale(0.9);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Prevent body scroll when modal is open */
-        body.modal-open {
-            overflow: hidden;
-        }
-
-        body {
-            background-color: #f8f9fa;
-        }
-        
-        /* Main content responsive layout */
-        .main-content {
-            margin-left: 250px;
-            width: calc(100% - 250px);
-            transition: all 0.3s ease;
-            padding: 20px;
-        }
-        
-        .main-content.expanded {
-            margin-left: 70px;
-            width: calc(100% - 70px);
-        }
-        
-        /* Page header responsive */
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        
-        .page-header h1 {
-            color: #e11d48;
-            font-weight: 600;
-            margin: 0;
-        }
-        
-        /* Card styling */
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-        }
-        
-        /* Table responsive improvements */
-        .table-responsive {
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        
-        .table th {
-            background-color: #e11d48;
-            color: white;
-            border: none;
-            font-weight: 600;
-            padding: 1rem;
-        }
-        
-        .table td {
-            padding: 1rem;
-            vertical-align: middle;
-            border-bottom: 1px solid #dee2e6;
-        }
-        
-        .table-hover tbody tr:hover {
-            background-color: rgba(225, 29, 72, 0.05);
-        }
-        
-        /* Button styling */
-        .btn-group .btn {
-            margin-right: 0.25rem;
-        }
-        
-        .btn-group .btn:last-child {
-            margin-right: 0;
-        }
-        
-        /* Badge styling */
-        .badge {
-            font-size: 0.75rem;
-            padding: 0.5rem 0.75rem;
-        }
-        
-        /* Responsive breakpoints */
-        @media (max-width: 991.98px) {
-            .main-content {
-                margin-left: 220px;
-                width: calc(100% - 220px);
-            }
-            
-            .main-content.expanded {
-                margin-left: 65px;
-                width: calc(100% - 65px);
-            }
-            
-            .page-header h1 {
-                font-size: 1.5rem;
-            }
-        }
-        
-        @media (max-width: 767.98px) {
-            .main-content {
-                margin-left: 0;
-                width: 100%;
-                padding: 15px;
-            }
-            
-            .main-content.expanded {
-                margin-left: 0;
-                width: 100%;
-            }
-            
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-                text-align: left;
-            }
-            
-            .page-header h1 {
-                font-size: 1.25rem;
-                margin-bottom: 1rem;
-            }
-            
-            /* Hide less important columns on mobile */
-            .table th:nth-child(n+4),
-            .table td:nth-child(n+4) {
-                display: none;
-            }
-            
-            .table th:nth-child(7),
-            .table td:nth-child(7) {
-                display: table-cell; /* Keep actions column */
-            }
-            
-            /* Stack button groups vertically on mobile */
-            .btn-group {
-                flex-direction: column;
-                width: 100%;
-            }
-            
-            .btn-group .btn {
-                margin-right: 0;
-                margin-bottom: 0.25rem;
-                width: 100%;
-            }
-        }
-        
-        @media (max-width: 575.98px) {
-            .main-content {
-                padding: 10px;
-            }
-            
-            .page-header h1 {
-                font-size: 1.125rem;
-            }
-            
-            .table th,
-            .table td {
-                padding: 0.75rem 0.5rem;
-                font-size: 0.875rem;
-            }
-            
-            /* Show only essential columns on very small screens */
-            .table th:nth-child(n+3),
-            .table td:nth-child(n+3) {
-                display: none;
-            }
-            
-            .table th:nth-child(7),
-            .table td:nth-child(7) {
-                display: table-cell; /* Keep actions column */
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'All Rentals';
+    $page_css = 'all-rentals';
+    include 'includes/head.php';
+    ?>
 </head>
-<body class="bg-light">
+<body>
+    <div class="dashboard">
     <?php include 'includes/sidebar.php'; ?>
     
-    <main class="main-content">
+    <div class="main-content">
         <?php include 'includes/topnav.php'; ?>
 
-        <div class="container-fluid">
+        <div class="content">
             <div class="page-header">
-                <h1><i class="fas fa-car-side me-2 mt-5"></i> All Rentals</h1>
                 <div>
-                    <a href="rentals.php" class="btn btn-outline-primary">
-                        <i class="fas fa-clock me-2"></i> <span class="d-none d-sm-inline">View Recent</span> Rentals
-                    </a>
-                    <button class="btn btn-info ms-2" onclick="openModal('addRentalModal')">
-                        <i class="fas fa-plus me-2"></i> Add Rental
-                    </button>
+                    <h1><i class="fas fa-car-side"></i>All Rentals</h1>
+                    <p>Every rental on record</p>
+                </div>
+                <div class="page-actions">
+                    <a href="rentals.php" class="btn btn-outline-primary"><i class="fas fa-clock me-2"></i>View Recent Rentals</a>
+                    <button class="btn btn-primary" onclick="openModal('addRentalModal')"><i class="fas fa-plus me-2"></i>Add Rental</button>
                 </div>
             </div>
 
@@ -572,7 +301,7 @@ ob_end_flush();
                     <?php else: ?>
                         <div class="table-responsive">
                             <table class="table table-hover">
-                                <thead class="table-primary">
+                                <thead class="table-light">
                                     <tr>
                                         <th>Period</th>
                                         <th class="d-none d-md-table-cell">Customer</th>
@@ -646,7 +375,7 @@ ob_end_flush();
         <!-- Custom Add Rental Modal -->
         <div id="addRentalModal" class="custom-modal">
             <div class="custom-modal-content">
-                <div class="custom-modal-header bg-info">
+                <div class="custom-modal-header">
                     <h5><i class="fas fa-car-side me-2"></i> New Rental</h5>
                     <button class="custom-modal-close" onclick="closeModal('addRentalModal')">&times;</button>
                 </div>
@@ -721,7 +450,7 @@ ob_end_flush();
                     </div>
                     <div class="custom-modal-footer">
                         <button type="button" class="btn btn-secondary" onclick="closeModal('addRentalModal')">Close</button>
-                        <button type="submit" name="add_rental" class="btn btn-info">
+                        <button type="submit" name="add_rental" class="btn btn-primary">
                             <i class="fas fa-save me-2"></i> Save Rental
                         </button>
                     </div>
@@ -732,7 +461,7 @@ ob_end_flush();
         <!-- Custom Edit Rental Modal -->
         <div id="editRentalModal" class="custom-modal">
             <div class="custom-modal-content">
-                <div class="custom-modal-header bg-primary">
+                <div class="custom-modal-header">
                     <h5><i class="fas fa-edit me-2"></i> Edit Rental</h5>
                     <button class="custom-modal-close" onclick="closeModal('editRentalModal')">&times;</button>
                 </div>
@@ -807,141 +536,10 @@ ob_end_flush();
                 </form>
             </div>
         </div>
-    </main>
+    </div>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    // Custom Modal System - No Bootstrap Dependencies
-    
-    function openModal(modalId) {
-        console.log('Opening modal:', modalId);
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            document.body.classList.add('modal-open');
-            modal.classList.add('show');
-            
-            // Focus first input
-            setTimeout(() => {
-                const firstInput = modal.querySelector('input, select, textarea');
-                if (firstInput) firstInput.focus();
-            }, 100);
-        }
-    }
-    
-    function closeModal(modalId) {
-        console.log('Closing modal:', modalId);
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('show');
-            document.body.classList.remove('modal-open');
-        }
-    }
-    
-    function openEditRentalModal(rentalData) {
-        console.log('Opening edit rental modal with data:', rentalData);
-        
-        // Populate form fields
-        document.getElementById('edit_rental_id').value = rentalData.id;
-        document.getElementById('edit_rental_customer').value = rentalData.customer_id;
-        document.getElementById('edit_rental_vehicle').value = rentalData.vehicle_id;
-        document.getElementById('edit_rental_start').value = rentalData.start_date;
-        document.getElementById('edit_rental_end').value = rentalData.end_date;
-        document.getElementById('edit_rental_rate').value = parseFloat(rentalData.daily_rate).toFixed(2);
-        document.getElementById('edit_rental_status').value = rentalData.status;
-
-        // Handle vehicle dropdown
-        const vehicleSelect = document.getElementById('edit_rental_vehicle');
-        Array.from(vehicleSelect.options).forEach(option => {
-            if (option.value == rentalData.vehicle_id) {
-                option.selected = true;
-                option.disabled = false;
-            } else if (option.dataset.rented === 'true') {
-                option.disabled = true;
-            } else {
-                option.disabled = false;
-            }
-        });
-        
-        openModal('editRentalModal');
-    }
-    
-    // Close modal when clicking outside
-    document.addEventListener('click', function(e) {
-        if (e.target.classList.contains('custom-modal')) {
-            const modalId = e.target.id;
-            closeModal(modalId);
-        }
-    });
-    
-    // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            const openModal = document.querySelector('.custom-modal.show');
-            if (openModal) {
-                closeModal(openModal.id);
-            }
-        }
-    });
-    
-    // Handle edit form submission
-    document.getElementById('editRentalForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitBtn = document.getElementById('editRentalSubmitBtn');
-        const originalText = submitBtn.innerHTML;
-        
-        try {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Updating...';
-            
-            const formData = new FormData(this);
-            
-            const response = await fetch(window.location.href, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            
-            const data = await response.json();
-            
-            if (!data.success) {
-                throw new Error(data.error || 'Unknown error occurred');
-            }
-            
-            // Close modal
-            closeModal('editRentalModal');
-            
-            // Show success message and reload
-            const alertDiv = document.createElement('div');
-            alertDiv.className = 'alert alert-success alert-dismissible fade show';
-            alertDiv.innerHTML = `
-                Rental updated successfully! Refreshing page...
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.querySelector('.container-fluid').insertBefore(alertDiv, document.querySelector('.card'));
-            
-            // Reload page after short delay
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
-            
-        } catch (error) {
-            console.error('Error:', error);
-            alert(`Operation failed: ${error.message}`);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-        }
-    });
-    
-    console.log('Custom modal system loaded successfully');
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="assets/js/pages/all-rentals.js"></script>
 </body>
 </html>

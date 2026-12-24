@@ -65,387 +65,24 @@ $applications_stmt->close();
 
 $total_pages = ceil($total_applications / $per_page);
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="description" content="Job Applications Management - QUOLYWHEELS">
-    <meta name="keywords" content="QUOLYWHEELS, jobs, applications, careers">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>QUOLYWHEELS - Job Applications</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* Global Styles */
-        :root {
-            --primary-color: #dc3545;
-            --secondary-color: #2d3436;
-            --light-color: #f8f9fa;
-            --dark-color: #212529;
-            --gray-color: #6c757d;
-            --white-color: #ffffff;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--dark-color);
-            background-color: #f5f5f5;
-            line-height: 1.6;
-        }
-
-        /* Simple Header */
-        .simple-header {
-            background: linear-gradient(135deg, #dc3545, #c82333);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .simple-header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .simple-header .logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .simple-header .logo img {
-            height: 50px;
-            width: auto;
-        }
-
-        .simple-header .logo h3 {
-            margin: 0;
-            font-weight: 600;
-        }
-
-        .home-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 0.5rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .home-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            border-color: rgba(255, 255, 255, 0.5);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 2rem 0;
-            min-height: calc(100vh - 200px);
-        }
-
-        /* Status Badge Styles */
-        .status-badge {
-            font-size: 0.8rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .status-pending { 
-            background-color: #fff3cd; 
-            color: #856404; 
-            border: 1px solid #ffeaa7;
-        }
-
-        .status-reviewed { 
-            background-color: #d1ecf1; 
-            color: #0c5460; 
-            border: 1px solid #bee5eb;
-        }
-
-        .status-interviewed { 
-            background-color: #e2e3f1; 
-            color: #383d41; 
-            border: 1px solid #c3c6d4;
-        }
-
-        .status-hired { 
-            background-color: #d4edda; 
-            color: #155724; 
-            border: 1px solid #c3e6cb;
-        }
-
-        .status-rejected { 
-            background-color: #f8d7da; 
-            color: #721c24; 
-            border: 1px solid #f5c6cb;
-        }
-
-        /* Table Styles */
-        .table-custom {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .table-custom thead {
-            background: linear-gradient(135deg, #dc3545, #c82333);
-            color: white;
-        }
-
-        .table-custom thead th {
-            border: none;
-            padding: 1rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-size: 0.9rem;
-        }
-
-        .table-custom tbody td {
-            padding: 1rem;
-            border-bottom: 1px solid #e9ecef;
-            vertical-align: middle;
-        }
-
-        .table-custom tbody tr:hover {
-            background-color: #f8f9fa;
-            transition: var(--transition);
-        }
-
-        /* Statistics Cards */
-        .stats-card {
-            background: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .stats-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .stats-card .stats-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .stats-card .stats-label {
-            color: var(--gray-color);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Filter Card */
-        .filter-card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            margin-bottom: 2rem;
-        }
-
-        .filter-card .card-body {
-            padding: 1.5rem;
-        }
-
-        /* Alert Styles */
-        .alert {
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border-radius: 8px;
-            border: none;
-            font-weight: 500;
-        }
-
-        .alert-success {
-            background-color: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
-        }
-
-        .alert-danger {
-            background-color: #f8d7da;
-            color: #721c24;
-            border-left: 4px solid #dc3545;
-        }
-
-        /* Button Styles */
-        .btn {
-            border-radius: 6px;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .btn-danger {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        .btn-danger:hover {
-            background-color: #c82333;
-            border-color: #bd2130;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
-        }
-
-        .btn-outline-danger {
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        .btn-outline-danger:hover {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
-        }
-
-        /* Modal Fixes */
-        .modal-backdrop {
-            background-color: rgba(0, 0, 0, 0.5) !important;
-        }
-
-        .modal-content {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .modal-header {
-            border-bottom: 1px solid #e9ecef;
-            border-radius: 10px 10px 0 0;
-        }
-
-        .modal-footer {
-            border-top: 1px solid #e9ecef;
-            border-radius: 0 0 10px 10px;
-        }
-
-        /* Pagination */
-        .pagination {
-            justify-content: center;
-            margin-top: 2rem;
-        }
-
-        .pagination .page-link {
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-            margin: 0 2px;
-            border-radius: 5px;
-        }
-
-        .pagination .page-link:hover {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: white;
-        }
-
-        .pagination .page-item.active .page-link {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* Icon fixes */
-        .fas, .fa-solid, .fa {
-            font-family: "Font Awesome 6 Free" !important;
-            font-weight: 900 !important;
-        }
-
-        .fab, .fa-brands {
-            font-family: "Font Awesome 6 Brands" !important;
-            font-weight: 400 !important;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .simple-header .container {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            .main-content {
-                padding: 1rem 0;
-            }
-            
-            .table-responsive {
-                font-size: 0.9rem;
-            }
-            
-            .stats-card {
-                margin-bottom: 1rem;
-            }
-        }
-
-        @media (max-width: 575px) {
-            .simple-header .logo h3 {
-                font-size: 1.2rem;
-            }
-            
-            .stats-card .stats-number {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'Job Applications';
+    $page_css = 'view-applications';
+    include 'includes/head.php';
+    ?>
 </head>
 
 <body>
-    <!-- Simple Header -->
-    <header class="simple-header">
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo zoom.png" alt="QUOLYWHEELS" class="img-fluid">
-                <h3>Job Applications Management</h3>
-            </div>
-            <a href="index.php" class="home-btn">
-                <i class="fas fa-home"></i>
-                Go Back to Home
-            </a>
-        </div>
-    </header>
+    <?php $active_page = ''; include 'includes/header.php'; ?>
+    <?php
+    $banner_title = 'Job Applications';
+    include 'includes/page-banner.php';
+    ?>
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <main class="site-main page-applications">
         <div class="container">
             <!-- Success/Error Messages -->
             <?php if (isset($success_message)): ?>
@@ -587,12 +224,12 @@ $total_pages = ceil($total_applications / $per_page);
                                         <div class="modal fade" id="viewModal<?= $app['id'] ?>" tabindex="-1" aria-labelledby="viewModalLabel<?= $app['id'] ?>" aria-hidden="true">
                                             <div class="modal-dialog modal-lg">
                                                 <div class="modal-content">
-                                                    <div class="modal-header bg-primary text-white">
+                                                    <div class="modal-header">
                                                         <h5 class="modal-title" id="viewModalLabel<?= $app['id'] ?>">
                                                             <i class="fas fa-user-circle me-2"></i>
                                                             Application Details - <?= htmlspecialchars($app['full_name']) ?>
                                                         </h5>
-                                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
                                                         <div class="row mb-3">
@@ -656,7 +293,7 @@ $total_pages = ceil($total_applications / $per_page);
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
                                                     <form method="POST">
-                                                        <div class="modal-header bg-warning text-dark">
+                                                        <div class="modal-header">
                                                             <h5 class="modal-title" id="updateModalLabel<?= $app['id'] ?>">
                                                                 <i class="fas fa-edit me-2"></i>Update Application Status
                                                             </h5>
@@ -760,38 +397,9 @@ $total_pages = ceil($total_applications / $per_page);
         </div>
     </main>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Auto-dismiss alerts after 5 seconds
-            setTimeout(function() {
-                const alerts = document.querySelectorAll('.alert');
-                alerts.forEach(function(alert) {
-                    const bsAlert = new bootstrap.Alert(alert);
-                    bsAlert.close();
-                });
-            }, 5000);
+    <?php include 'includes/footer.php'; ?>
 
-            // Fix modal backdrop issues
-            const modals = document.querySelectorAll('.modal');
-            modals.forEach(function(modal) {
-                modal.addEventListener('show.bs.modal', function() {
-                    document.body.style.overflow = 'hidden';
-                });
-                
-                modal.addEventListener('hidden.bs.modal', function() {
-                    document.body.style.overflow = 'auto';
-                    // Remove any lingering backdrops
-                    const backdrops = document.querySelectorAll('.modal-backdrop');
-                    backdrops.forEach(function(backdrop) {
-                        backdrop.remove();
-                    });
-                });
-            });
-        });
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="js/pages/view-applications.js"></script>
 </body>
-
 </html>

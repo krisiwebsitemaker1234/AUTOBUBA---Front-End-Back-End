@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
           loadingScreen.style.visibility = "hidden";
   
           // Show page content
-          pageContent.classList.remove("hidden");
+          if (pageContent) pageContent.classList.remove("hidden");
         }, 200); // 200ms delay
       }
     }, intervalTime);

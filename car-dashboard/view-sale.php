@@ -42,24 +42,33 @@ if (!$sale) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Sale Details | <?= htmlspecialchars(SITE_NAME) ?></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="icon" href="img/quolywheels logo.png">
+    <?php
+    $page_title = 'Sale Details';
+    include 'includes/head.php';
+    ?>
 </head>
-<body class="bg-light">
-    <?php include 'includes/sidebar.php'; ?>
-    
-    <main style="margin-left: 250px; padding: 20px;">
-        <?php include 'includes/topnav.php'; ?>
+<body>
+    <div class="dashboard">
+        <?php include 'includes/sidebar.php'; ?>
 
-        <div class="container mt-4">
-            <div class="card shadow">
-                <div class="card-header bg-danger text-white">
-                    <h2 class="h4 mb-0">Sale Details</h2>
+        <div class="main-content">
+            <?php include 'includes/topnav.php'; ?>
+
+            <div class="content">
+                <div class="page-header">
+                    <div>
+                        <h1><i class="fas fa-receipt"></i>Sale Details</h1>
+                        <p>Sale #<?= (int) $sale['id'] ?></p>
+                    </div>
+                    <div class="page-actions">
+                        <a href="sales.php" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-2"></i>Back to Sales</a>
+                        <a href="invoice.php?id=<?= (int) $sale['id'] ?>" class="btn btn-primary"><i class="fas fa-file-invoice me-2"></i>View Invoice</a>
+                    </div>
                 </div>
+
+                <div class="card">
                 <div class="card-body">
-                    <dl class="row">
+                    <dl class="row mb-0">
                         <dt class="col-sm-3">Date</dt>
                         <dd class="col-sm-9"><?= date('M j, Y', strtotime($sale['sale_date'])) ?></dd>
 
@@ -81,10 +90,12 @@ if (!$sale) {
                         <dt class="col-sm-3">Payment Method</dt>
                         <dd class="col-sm-9"><?= ucfirst($sale['payment_method']) ?></dd>
                     </dl>
-                    <a href="sales.php" class="btn btn-danger">Back to Sales</a>
+                </div>
                 </div>
             </div>
         </div>
-    </main>
+    </div>
+
+    <?php include 'includes/scripts.php'; ?>
 </body>
 </html>

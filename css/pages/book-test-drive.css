@@ -1,0 +1,1272 @@
+.page-book .page {
+    display: none;
+}
+
+.page-book .page.active {
+    display: block;
+}
+
+/* Car Selection Page */
+.page-book .section-title {
+    font-size: 24px;
+    color: var(--brand);
+    margin-bottom: 20px;
+}
+
+.page-book .car-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.page-book .car-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    width: 300px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.page-book .car-card:hover {
+    transform: scale(1.05);
+}
+
+.page-book .car-card.selected {
+    border: 2px solid var(--brand);
+    box-shadow: 0 4px 10px rgba(255, 0, 0, 0.2);
+}
+
+.page-book .car-image {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.page-book .car-info {
+    text-align: center;
+}
+
+.page-book .car-model {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--brand);
+    margin-bottom: 10px;
+}
+
+.page-book .car-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.page-book .car-specs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+.page-book .car-spec {
+    font-size: 14px;
+    color: #333;
+}
+
+.page-book .color-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.page-book .color-option {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.page-book .color-option.selected {
+    border-color: var(--brand);
+}
+
+.page-book .color-red {
+    background-color: var(--brand);
+}
+
+.page-book .color-black {
+    background-color: #000;
+}
+
+.page-book .color-white {
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.page-book .color-silver {
+    background-color: #c0c0c0;
+}
+
+.page-book .color-blue {
+    background-color: #0000ff;
+}
+
+.page-book .car-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--brand);
+    margin-bottom: 10px;
+}
+
+.page-book .button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.page-book .continue-button,
+.page-book .confirm-button,
+.page-book .back-button,
+.page-book .success-button {
+    background-color: var(--brand);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 10px;
+}
+
+.page-book .continue-button:hover,
+.page-book .confirm-button:hover,
+.page-book .back-button:hover,
+.page-book .success-button:hover {
+    background-color: #cc0000;
+}
+
+/* Test Drive Scheduling Page */
+.page-book .selected-car {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.page-book .form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.page-book .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.page-book .form-group {
+    flex: 1;
+}
+
+.page-book .form-group label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.page-book .form-group input,
+.page-book .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.page-book .file-upload {
+    border: 2px dashed #ddd;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.page-book .file-upload-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.page-book .file-upload-text {
+    font-size: 14px;
+    color: #666;
+}
+
+.page-book .file-upload-subtext {
+    font-size: 12px;
+    color: #999;
+}
+
+.page-book .file-list {
+    margin-top: 10px;
+}
+
+.page-book .file-list div {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.page-book .checkbox-group {
+    margin-top: 10px;
+}
+
+.page-book .checkbox-group input {
+    margin-right: 10px;
+}
+
+/* Success Message Modal */
+.page-book .success-message {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.page-book .success-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+}
+
+.page-book .success-icon {
+    font-size: 48px;
+    color: var(--brand);
+    margin-bottom: 10px;
+}
+
+.page-book .success-title {
+    font-size: 24px;
+    color: var(--brand);
+    margin-bottom: 10px;
+}
+
+.page-book .success-text {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Loading Spinner */
+.page-book .loading-spinner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.page-book .spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--brand);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Load More Button */
+.page-book .load-more-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.page-book .load-more-button {
+    background: none;
+    border: 2px solid var(--brand);
+    color: var(--brand);
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-book .load-more-button:hover {
+    background: var(--brand);
+    color: white;
+}
+
+/* Hidden Cars */
+.page-book .car-card.hidden {
+    display: none;
+}
+
+/* Test Drive Section Enhancements */
+.page-book .form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-book .form-group {
+    margin-bottom: 15px;
+}
+
+.page-book .form-group label {
+    display: block;
+    font-size: 14px;
+    color: #444;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.page-book .form-group input,
+.page-book .form-group select {
+    width: 85%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.page-book .form-group input:focus,
+.page-book .form-group select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+    outline: none;
+}
+
+.page-book .file-upload {
+    border: 2px dashed var(--brand);
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.page-book .file-upload:hover {
+    background-color: #ffe5e5;
+    cursor: pointer;
+}
+
+.page-book .button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.page-book .back-button,
+.page-book .confirm-button {
+    width: 45%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    background: var(--brand);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    transition: background 0.3s ease-in-out;
+}
+
+.page-book .back-button:hover,
+.page-book .confirm-button:hover {
+    background: var(--brand-dark);
+}
+
+/* Success Message Modal */
+.page-book .success-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -55%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* Error message styling */
+.page-book .error-message {
+    background: var(--brand);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.page-book .error-message.show {
+    display: flex;
+    animation: slideInDown 0.3s ease;
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-book .success-message-inline {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.page-book .success-message-inline.show {
+    display: flex;
+    animation: slideInDown 0.3s ease;
+}
+
+/* Form validation styling */
+.page-book .form-group input.error,
+.page-book .form-group select.error {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.page-book .form-group input.success,
+.page-book .form-group select.success {
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+/* Loading overlay */
+.page-book .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.page-book .loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--brand);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Search Bar Styling */
+.page-book .search-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-book .search-container {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.page-book .search-input-group {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+}
+
+.page-book .search-input {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.page-book .search-input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    transform: translateY(-2px);
+}
+
+.page-book .search-btn {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--brand);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-book .search-btn:hover {
+    background: var(--brand-dark);
+    transform: translateY(-50%) scale(1.05);
+}
+
+.page-book .clear-search-btn {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.page-book .clear-search-btn:hover {
+    background: linear-gradient(135deg, #5a6268, #495057);
+    transform: translateY(-2px);
+}
+
+/* Search Results */
+.page-book .search-results {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    display: none;
+}
+
+.page-book .search-results.show {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+}
+
+.page-book .search-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-book .search-results-count {
+    font-weight: 600;
+    color: #333;
+}
+
+.page-book .close-search-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.page-book .close-search-btn:hover {
+    color: var(--brand);
+}
+
+/* Not in Stock Styles */
+.page-book .car-card.not-in-stock {
+    position: relative;
+    opacity: 0.8;
+}
+
+.page-book .not-in-stock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 20px 20px 0 0;
+}
+
+.page-book .not-in-stock-label {
+    background: var(--brand);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+    transform: rotate(-5deg);
+    animation: pulse 2s infinite;
+}
+
+.page-book .not-in-stock-label i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.page-book .not-in-stock-label span {
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.page-book .not-in-stock-label small {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(-5deg) scale(1.05); }
+}
+
+/* Page Container */
+.page-book .page {
+    display: none;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-book .page.active {
+    display: block;
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Title */
+.page-book .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #333, #666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Pre-selected Car Display */
+.page-book .selected-car-display {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    border: 2px solid var(--brand);
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-book .selected-car-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand), var(--brand), var(--brand));
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.page-book .selected-car-image {
+    width: 150px;
+    height: 100px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    margin-right: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.page-book .selected-car-details h3 {
+    margin: 0 0 15px 0;
+    color: var(--brand);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.page-book .selected-car-details p {
+    margin: 8px 0;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Car Cards Grid */
+.page-book .car-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.page-book .car-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+    position: relative;
+}
+
+.page-book .car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.page-book .car-card.selected {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff8, #e8f5e8);
+}
+
+.page-book .car-card.preselected {
+    border-color: var(--brand);
+    background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+}
+
+.page-book .car-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.page-book .car-info {
+    padding: 25px;
+}
+
+.page-book .car-model {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.page-book .car-description {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.page-book .car-specs {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.page-book .car-spec {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.page-book .car-price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--brand);
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Form Styling */
+.page-book .form-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.page-book .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.page-book .form-group {
+    margin-bottom: 25px;
+}
+
+.page-book .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.page-book .form-group input,
+.page-book .form-group select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.page-book .form-group input:focus,
+.page-book .form-group select:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    transform: translateY(-2px);
+}
+
+/* File Upload Styling */
+.page-book .file-upload {
+    border: 3px dashed var(--brand);
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-book .file-upload:hover {
+    border-color: #c70327;
+    background: linear-gradient(135deg, #ffe6e6, #ffd6d6);
+    transform: translateY(-2px);
+}
+
+.page-book .file-upload.dragover {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff8, #e8f5e8);
+}
+
+.page-book .file-upload-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--brand);
+}
+
+.page-book .file-upload-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.page-book .file-upload-subtext {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.page-book .file-upload-input {
+    display: none;
+}
+
+.page-book .file-list {
+    margin-top: 15px;
+}
+
+.page-book .file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.page-book .file-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.page-book .file-size {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Checkbox Styling */
+.page-book .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.page-book .checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--brand);
+}
+
+.page-book .checkbox-group label {
+    margin: 0;
+    color: #666;
+    cursor: pointer;
+}
+
+/* Button Styling */
+.page-book .button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.page-book .continue-button,
+.page-book .confirm-button,
+.page-book .back-button {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-book .continue-button,
+.page-book .confirm-button {
+    background: var(--brand);
+    color: white;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+.page-book .continue-button:hover,
+.page-book .confirm-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+}
+
+.page-book .back-button {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: white;
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.3);
+}
+
+.page-book .back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+}
+
+/* Success Modal - Fixed positioning */
+.page-book .success-message {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow: auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.page-book .success-content {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 90vw;
+    width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: modalSlideIn 0.5s ease;
+    position: relative;
+    margin: auto;
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: scale(0.8) translateY(-50px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.page-book .success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 2.5rem;
+    color: white;
+    font-weight: bold;
+}
+
+.page-book .success-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.page-book .success-text {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.page-book .success-button {
+    background: var(--brand);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 10px;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-book .success-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Close button for modal */
+.page-book .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.page-book .modal-close:hover {
+    background: #f8f9fa;
+    color: #333;
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .page-book .success-content {
+        padding: 30px 20px;
+        margin: 20px;
+        max-width: calc(100vw - 40px);
+        width: auto;
+    }
+
+    .page-book .success-title {
+        font-size: 1.5rem;
+    }
+
+    .page-book .success-text {
+        font-size: 0.9rem;
+    }
+
+    .page-book .success-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        margin: 5px;
+        width: calc(50% - 10px);
+        justify-content: center;
+    }
+
+    .page-book .success-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+}
+
+/* Ensure modal appears above everything */
+.page-book .success-message.show {
+    display: flex !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .page-book .page {
+        padding: 25px;
+    }
+
+    .page-book .section-title {
+        font-size: 2rem;
+    }
+
+    .page-book .form-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .page-book .car-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .page-book .selected-car-display {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .page-book .selected-car-image {
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .page-book .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-book .continue-button,
+    .page-book .confirm-button,
+    .page-book .back-button {
+        width: 100%;
+    }
+
+    .page-book .search-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-book .search-input-group {
+        min-width: 100%;
+    }
+}
+
+/* Loading Animation */
+.page-book .continue-button:disabled,
+.page-book .confirm-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.page-book .continue-button:disabled::after,
+.page-book .confirm-button:disabled::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Progress steps */
+.page-book .booking-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 30px;
+    color: var(--muted);
+}
+
+.page-book .booking-steps span[id] {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: var(--card-shadow);
+}
+
+.page-book .booking-steps span.active {
+    color: #fff;
+    background: var(--brand);
+}
+
+/* style.css shows #searchResults on every page */
+.page-book #searchResults:not(.show) {
+    display: none;
+}
+
+.page-book h2.section-title {
+    margin-bottom: 30px;
+}

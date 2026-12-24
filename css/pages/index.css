@@ -1,0 +1,179 @@
+.selected-cars-container {
+    margin-top: 40px;
+}
+
+/* Fix car card dimensions */
+#searchModal .car__item {
+    width: 100%;
+    min-width: 300px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#searchModal .car__item__pic {
+    flex: 1;
+    min-height: 200px;
+}
+
+#searchModal .car__item__pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#searchModal .car__item__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#searchModal .car-specs {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+#searchModal .car-spec {
+    flex: 1;
+    text-align: center;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+#searchModal .car-actions {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#searchModal .view-more {
+    white-space: nowrap;
+}
+
+.car-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.test-drive-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.test-drive-btn:hover {
+    background: linear-gradient(135deg, #218838, #1ea085);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    color: white;
+}
+
+.add-to-cart-btn {
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.car__item {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.car__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.car-option-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.car-specs {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.car-spec {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.view-more {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.view-more:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+    color: #495057;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border: 1px solid #ffeaa7;
+    border-radius: 10px;
+}
+
+.alert-warning .alert-link {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.alert-warning .alert-link:hover {
+    text-decoration: underline;
+}
+
+/* Make the search modal much wider and taller */
+#searchModal .modal-dialog {
+    max-width: 90vw !important;
+    width: 90vw !important;
+    height: 85vh !important;
+    margin: 2.5vh auto !important;
+}
+
+#searchModal .modal-content {
+    height: 100% !important;
+    border-radius: 15px !important;
+}
+
+#searchModal .modal-body {
+    height: calc(100% - 130px) !important;
+    overflow-y: auto !important;
+    padding: 20px !important;
+}
+
+#searchModal .modal-header {
+    flex-shrink: 0 !important;
+}
+
+#searchModal .modal-footer {
+    flex-shrink: 0 !important;
+}

@@ -7,7 +7,7 @@ require_once 'includes/functions.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit();
 }
 
@@ -26,7 +26,7 @@ $user = $stmt->fetch();
 
 if (!$user) {
     session_destroy();
-    header('Location: login.php');
+    header('Location: ../login.php');
     exit();
 }
 
@@ -270,13 +270,10 @@ $stats = $stats_stmt->fetch();*/
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Inventory | <?= SITE_NAME ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <?php
+    $page_title = 'All Vehicles';
+    include 'includes/head.php';
+    ?>
 </head>
 <body>
 
@@ -287,13 +284,13 @@ $stats = $stats_stmt->fetch();*/
             <?php include 'includes/topnav.php'; ?>
 
             <div class="content">
-                <div class="page-header mb-4">
-                    <h1 class="mb-1">Vehicle Inventory</h1>
-                    <p class="text-muted">Manage your vehicle listings</p>
-                    <div class="mt-3">
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
-                            <i class="fas fa-plus me-2"></i>Add Vehicle
-                        </button>
+                <div class="page-header">
+                    <div>
+                        <h1><i class="fas fa-car"></i>All Vehicles</h1>
+                        <p>Every vehicle in your inventory</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVehicleModal"><i class="fas fa-plus me-2"></i>Add Vehicle</button>
                     </div>
                 </div>
 
@@ -392,7 +389,7 @@ $stats = $stats_stmt->fetch();*/
                                         <td><?= htmlspecialchars($vehicle['vin']) ?></td>
                                         <td><?= htmlspecialchars($vehicle['fuel_type'] ?? 'N/A') ?></td>
                                         <td>
-                                            <button class="btn btn-sm btn-warning edit-btn" 
+                                            <button class="btn btn-sm btn-outline-primary edit-btn" 
                                                     data-bs-toggle="modal" 
                                                     data-bs-target="#editVehicleModal"
                                                     data-id="<?= $vehicle['id'] ?>"
@@ -411,7 +408,7 @@ $stats = $stats_stmt->fetch();*/
                                             </button>
                                             <form method="POST" class="d-inline">
                                                 <input type="hidden" name="vehicle_id" value="<?= $vehicle['id'] ?>">
-                                                <button type="submit" name="delete_vehicle" class="btn btn-sm btn-danger" 
+                                                <button type="submit" name="delete_vehicle" class="btn btn-sm btn-outline-danger" 
                                                         onclick="return confirm('Are you sure?')">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
@@ -595,7 +592,7 @@ $stats = $stats_stmt->fetch();*/
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Current Image</label>
-                            <img id="currentImagePreview" src="/placeholder.svg" class="img-fluid mb-2" style="max-height: 150px; display: none;">
+                            <img id="currentImagePreview" src="../img/car placeholder.webp" class="img-fluid mb-2" style="max-height: 150px; display: none;">
                             <input type="file" class="form-control" name="image" accept="image/*">
                         </div>
                         <div class="mb-3">
@@ -612,54 +609,7 @@ $stats = $stats_stmt->fetch();*/
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Edit vehicle modal handler
-        document.querySelectorAll('.edit-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const modal = document.querySelector('#editVehicleModal');
-                
-                // Populate all edit form fields
-                modal.querySelector('#edit_vehicle_id').value = this.dataset.id;
-                modal.querySelector('[name="make"]').value = this.dataset.make;
-                modal.querySelector('[name="model"]').value = this.dataset.model;
-                modal.querySelector('[name="year"]').value = this.dataset.year;
-                modal.querySelector('[name="price"]').value = this.dataset.price;
-                modal.querySelector('[name="mileage"]').value = this.dataset.mileage;
-                modal.querySelector('[name="color"]').value = this.dataset.color;
-                modal.querySelector('[name="vin"]').value = this.dataset.vin;
-                modal.querySelector('[name="fuel_type"]').value = this.dataset.fuel_type;
-                modal.querySelector('[name="body_style"]').value = this.dataset.body_style;
-                modal.querySelector('[name="description"]').value = this.dataset.description;
-                
-                // Handle image preview
-                const imgPreview = modal.querySelector('#currentImagePreview');
-                if(this.dataset.image && this.dataset.image !== 'img/cars/default.jpg') {
-                    imgPreview.src = '../' + this.dataset.image;
-                    imgPreview.style.display = 'block';
-                } else {
-                    imgPreview.style.display = 'none';
-                }
-            });
-        });
-
-        // Add vehicle form reset handler
-        document.getElementById('addVehicleModal').addEventListener('show.bs.modal', function () {
-            this.querySelector('form').reset();
-        });
-
-        // Prevent form submission if invalid (for both forms)
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', function(e) {
-                if (!this.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                this.classList.add('was-validated');
-            }, false);
-        });
-    });
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="assets/js/pages/all-vehicles.js"></script>
 </body>
 </html>

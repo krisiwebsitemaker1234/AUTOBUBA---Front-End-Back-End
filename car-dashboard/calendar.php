@@ -124,373 +124,12 @@ $currentMonth = date('F Y');
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendar | <?= SITE_NAME ?></title>
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
-    <style>
-        /* Calendar styling with red and white palette */
-        .fc-theme-standard .fc-scrollgrid {
-            border-color: #f1f1f1;
-        }
-
-        .fc .fc-daygrid-day.fc-day-today {
-            background-color: rgba(225, 29, 72, 0.1) !important;
-        }
-
-        .fc .fc-button-primary {
-            background-color: #e11d48;
-            border-color: #e11d48;
-        }
-
-        .fc .fc-button-primary:hover {
-            background-color: #be123c;
-            border-color: #be123c;
-        }
-
-        .fc .fc-button-primary:not(:disabled).fc-button-active, 
-        .fc .fc-button-primary:not(:disabled):active {
-            background-color: #9f1239;
-            border-color: #9f1239;
-        }
-
-        .fc .fc-toolbar-title {
-            color: #e11d48;
-            font-weight: 600;
-        }
-
-        .fc .fc-col-header-cell-cushion {
-            color: #e11d48;
-            font-weight: 600;
-        }
-
-        .fc .fc-daygrid-day-number {
-            color: #333;
-        }
-
-        /* Event colors - black, red, and grey */
-        .fc-event.event-test_drive {
-            background-color: #000000;
-            border-color: #000000;
-            color: #ffffff;
-        }
-
-        .fc-event.event-service {
-            background-color: #e11d48;
-            border-color: #e11d48;
-            color: #ffffff;
-        }
-
-        .fc-event.event-follow_up {
-            background-color: #6b7280;
-            border-color: #6b7280;
-            color: #ffffff;
-        }
-
-        /* Card styling */
-        .card {
-            background-color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #f1f1f1;
-            padding: 1.25rem 1.5rem;
-        }
-
-        .card-header h5 {
-            color: #e11d48;
-            font-weight: 600;
-        }
-
-        .card-header i {
-            color: #e11d48;
-        }
-
-        .card-body {
-            padding: 1.25rem 1.5rem;
-        }
-
-        /* Stats section */
-        .stats-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: #e11d48;
-            color: white;
-            font-size: 1.2rem;
-            border-radius: 8px;
-        }
-
-        /* Upcoming events styling */
-        .upcoming-events-card {
-            height: 100%;
-        }
-
-        .event-item {
-            padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            background-color: #f9fafb;
-            border-left: 4px solid #e11d48;
-            transition: all 0.2s ease;
-        }
-
-        .event-item:hover {
-            background-color: #f3f4f6;
-            transform: translateX(3px);
-        }
-
-        .event-item.test_drive {
-            border-left-color: #000000;
-        }
-
-        .event-item.service {
-            border-left-color: #e11d48;
-        }
-
-        .event-item.follow_up {
-            border-left-color: #6b7280;
-        }
-
-        .event-time {
-            font-size: 0.8rem;
-            color: #6b7280;
-        }
-
-        .event-title {
-            font-weight: 600;
-            margin-bottom: 3px;
-        }
-
-        .event-badge {
-            font-size: 0.7rem;
-            padding: 3px 8px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-right: 5px;
-        }
-
-        .badge-test_drive {
-            background-color: #000000;
-            color: white;
-        }
-
-        .badge-service {
-            background-color: #e11d48;
-            color: white;
-        }
-
-        .badge-follow_up {
-            background-color: #6b7280;
-            color: white;
-        }
-
-        /* Stats cards */
-        .stats-card {
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .stats-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Button styling */
-        .btn-primary {
-            background-color: #e11d48;
-            border-color: #e11d48;
-        }
-
-        .btn-primary:hover {
-            background-color: #be123c;
-            border-color: #be123c;
-        }
-
-        .btn-outline-primary {
-            color: #e11d48;
-            border-color: #e11d48;
-        }
-
-        .btn-outline-primary:hover {
-            background-color: #e11d48;
-            color: #ffffff;
-        }
-
-        /* Modal styling */
-        .modal-header {
-            border-bottom: 1px solid #f1f1f1;
-        }
-
-        .modal-header.bg-primary {
-            background-color: #e11d48 !important;
-        }
-
-        /* Calendar container */
-        #calendar-container {
-            height: 1000px; /* Increased height */
-            position: relative;
-            overflow: visible; /* Prevent scrollbars */
-            padding: 10px;  /* Add padding around the entire calendar */
-        }
-
-        #calendar {
-            height: 100%;
-        }
-
-        /* Legend styling */
-        .calendar-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            padding: 10px 15px;
-            background-color: #f9fafb;
-            border-radius: 0 0 10px 10px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            font-size: 0.85rem;
-        }
-
-        .legend-color {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            margin-right: 6px;
-        }
-
-        /* Upcoming events horizontal layout */
-        .upcoming-events-horizontal {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            gap: 15px;
-            padding: 15px 0;
-            margin-bottom: 20px;
-        }
-
-        .upcoming-event-card {
-            flex: 0 0 250px;
-            border-radius: 10px;
-            padding: 15px;
-            background-color: #ffffff;
-            border-top: 4px solid #e11d48;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .upcoming-event-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .upcoming-event-card.test_drive {
-            border-top-color: #000000;
-        }
-
-        .upcoming-event-card.service {
-            border-top-color: #e11d48;
-        }
-
-        .upcoming-event-card.follow_up {
-            border-top-color: #6b7280;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 992px) {
-            .calendar-sidebar {
-                margin-top: 20px;
-            }
-            
-            .upcoming-events-horizontal {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
-
-        /* Fix for FullCalendar to prevent scrollbars */
-        .fc-scroller {
-            overflow: hidden !important;
-        }
-
-        .fc-view-harness {
-            height: auto !important;
-        }
-
-        /* Calendar toolbar responsive fixes */
-        @media (max-width: 768px) {
-            .fc-toolbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .fc-toolbar-chunk {
-                margin-bottom: 10px;
-            }
-        }
-
-        .fc .fc-daygrid-day {
-            padding: 0.75rem !important; /* Increased padding */
-            border: 1px solid rgba(209, 0, 0, 0.1) !important;
-            background-color: #ffffff !important;
-        }
-
-        .fc .fc-daygrid-day-frame {
-            min-height: 6.5rem !important; /* Increased height */
-            padding: 4px !important; /* Add padding inside each day cell */
-        }
-
-        .fc .fc-daygrid-event {
-            margin: 3px 0 !important; /* More margin between events */
-            padding: 4px 8px !important; /* More padding inside events */
-        }
-
-        .fc .fc-col-header-cell {
-            padding: 12px 0 !important; /* More padding in column headers */
-        }
-
-        .fc .fc-daygrid-day-number {
-            padding: 8px 8px 0 0 !important; /* More padding around day numbers */
-        }
-
-        .fc .fc-toolbar {
-            margin-bottom: 1.5rem !important;
-            padding: 0 10px !important; /* Add padding to the toolbar */
-        }
-
-        .fc .fc-timegrid-slot {
-            height: 3em !important; /* Taller time slots */
-            padding: 2px !important; /* Add padding to time slots */
-        }
-
-        .fc .fc-event-main {
-            padding: 4px !important; /* Add padding inside events */
-        }
-        
-        /* Alert styling */
-        .alert {
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-    </style>
+    <?php
+    $page_title = 'Calendar';
+    $page_css = 'calendar';
+    $extra_css = ['https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css'];
+    include 'includes/head.php';
+    ?>
 </head>
 <body>
     <div class="dashboard">
@@ -505,15 +144,14 @@ $currentMonth = date('F Y');
             <!-- Calendar Content -->
             <div class="content">
                 <!-- Page Header -->
-                <div class="page-header mb-4">
+                <div class="page-header">
                     <div>
-                        <h4 class="mb-1">Calendar</h4>
-                        <p class="text-muted mb-0">Manage your schedule and appointments</p>
+                        <h1><i class="fas fa-calendar"></i>Calendar</h1>
+                        <p>Manage your schedule and appointments</p>
                     </div>
-                    <div>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#eventModal" onclick="resetEventForm()">
-                            <i class="fas fa-plus me-2"></i>Add Event
-                        </button>
+                    <div class="page-actions">
+                        <a href="all_events.php" class="btn btn-outline-primary"><i class="fas fa-list me-2"></i>View All Events</a>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#eventModal" onclick="resetEventForm()"><i class="fas fa-plus me-2"></i>Add Event</button>
                     </div>
                 </div>
                 
@@ -654,7 +292,7 @@ $currentMonth = date('F Y');
                             <span>Test Drive</span>
                         </div>
                         <div class="legend-item">
-                            <span class="legend-color" style="background-color: #e11d48;"></span>
+                            <span class="legend-color" style="background-color: #dc3545;"></span>
                             <span>Service</span>
                         </div>
                         <div class="legend-item">
@@ -746,9 +384,9 @@ $currentMonth = date('F Y');
     <div class="modal fade" id="eventDetailsModal" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
-                <div class="modal-header bg-primary text-white">
+                <div class="modal-header">
                     <h5 class="modal-title" id="eventDetailsTitle">Event Details</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" id="eventDetailsContent">
                     <!-- Dynamic content inserted here -->
@@ -764,7 +402,7 @@ $currentMonth = date('F Y');
     </div>
 
     <!-- JavaScript Libraries -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <?php include 'includes/scripts.php'; ?>
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
     
     <!-- Initialize Calendar -->

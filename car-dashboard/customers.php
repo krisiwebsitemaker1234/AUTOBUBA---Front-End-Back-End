@@ -126,263 +126,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_customer'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customers | <?= SITE_NAME ?></title>
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" href="img/quolywheels logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #ff4d4d;
-            --primary-color-dark: #ff1a1a;
-            --primary-color-light: #ff6b6b;
-            --accent-color: #e60000;
-            --text-color: #333;
-            --light-bg: #f9f9f9;
-            --card-bg: #ffffff;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            --btn-shadow: 0 4px 15px rgba(255, 77, 77, 0.3);
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f5f5;
-            color: var(--text-color);
-            margin: 0;
-            padding: 0;
-        }
-        
-        .dashboard {
-            display: flex;
-            min-height: 100vh;
-            width: 100%;
-        }
-        
-        /* Main content area */
-        .main-content {
-            flex: 1;
-            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        
-        /* Page header */
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-        
-        .page-header h1 {
-            color: var(--primary-color);
-            font-weight: 600;
-            margin: 0;
-        }
-        
-        /* Cards */
-        .card {
-            border: none;
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.3s ease;
-            margin-bottom: 25px;
-            overflow: hidden;
-            width: 100%;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .card-body {
-            padding: 25px;
-        }
-        
-        /* Tables */
-        .table {
-            margin-bottom: 0;
-            width: 100%;
-        }
-        
-        .table th {
-            border-top: none;
-            border-bottom: 2px solid var(--primary-color-light);
-            color: var(--primary-color);
-            font-weight: 600;
-            padding: 15px 10px;
-            white-space: nowrap;
-        }
-        
-        .table td {
-            padding: 15px 10px;
-            vertical-align: middle;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        /* Buttons */
-        .btn {
-            border-radius: 12px;
-            padding: 10px 20px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark) 100%);
-            border: none;
-            box-shadow: var(--btn-shadow);
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(135deg, var(--primary-color-dark) 0%, var(--accent-color) 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 77, 77, 0.4);
-        }
-        
-        /* Form controls */
-        .form-control {
-            padding: 10px 16px;
-            border: 2px solid #f0f0f0;
-            border-radius: 12px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background-color: #f9f9f9;
-            color: #333;
-        }
-        
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            background-color: #fff;
-            box-shadow: 0 0 0 4px rgba(255, 77, 77, 0.1);
-        }
-        
-        /* Search form specific */
-        .d-flex .form-control {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-            margin-right: -1px;
-        }
-        
-        .btn-outline-secondary {
-            color: var(--text-color);
-            border: 2px solid #f0f0f0;
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-            background-color: #f9f9f9;
-        }
-        
-        .btn-outline-secondary:hover {
-            color: var(--primary-color);
-            background-color: #fff;
-            border-color: var(--primary-color-light);
-        }
-        
-        /* Text formatting */
-        .text-muted {
-            color: #6c757d !important;
-        }
-        
-        /* Content area with subtle pattern */
-        .content {
-            padding: 25px;
-            position: relative;
-            flex: 1;
-            overflow-x: auto;
-        }
-        
-        .content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ff4d4d05" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
-            background-size: cover;
-            opacity: 0.7;
-            z-index: -1;
-        }
-        
-        /* Table responsiveness improvements */
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            width: 100%;
-        }
-        
-        /* Action buttons spacing */
-        .btn-sm {
-            padding: 6px 10px;
-            margin-right: 5px;
-        }
-        
-        form[style="display:inline;"] {
-            display: inline-block !important;
-        }
-        
-        /* Add some spacing in the page header buttons */
-        .page-header div {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        
-        /* Fix alert messages positioning */
-        .alert {
-            margin-bottom: 20px;
-        }
-        
-        /* Fix modal scrolling on small screens */
-        .modal-dialog {
-            max-height: calc(100vh - 60px);
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .modal-body {
-            overflow-y: auto;
-        }
-        
-        /* Add responsive classes for small screens */
-        @media (max-width: 768px) {
-            .page-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .page-header div {
-                margin-top: 15px;
-                width: 100%;
-            }
-            
-            .card-body {
-                padding: 15px;
-            }
-            
-            .btn {
-                padding: 8px 16px;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .content {
-                padding: 15px;
-            }
-            
-            .table td, .table th {
-                padding: 10px 8px;
-            }
-        }
-    </style>
+    <?php
+    $page_title = 'Customer Management';
+    $page_css = 'customers';
+    include 'includes/head.php';
+    ?>
 </head>
 <body>
     <div class="dashboard">
@@ -393,15 +141,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_customer'])) {
             
             <div class="content">
                 <div class="container-fluid p-0">
-                    <div class="page-header mb-4">
-                        <h1>Customer Management</h1>
+                    <div class="page-header">
                         <div>
-                            <a href="all_customers.php" class="btn btn-primary">
-                                <i class="fas fa-users"></i> View All Customers
-                            </a>
-                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal">
-                                <i class="fas fa-plus"></i> Add Customer
-                            </button>
+                            <h1><i class="fas fa-users"></i>Customer Management</h1>
+                            <p>Add and update your customers</p>
+                        </div>
+                        <div class="page-actions">
+                            <a href="all_customers.php" class="btn btn-outline-primary"><i class="fas fa-users me-2"></i>View All Customers</a>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCustomerModal"><i class="fas fa-plus me-2"></i>Add Customer</button>
                         </div>
                     </div>
 
@@ -481,9 +228,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_customer'])) {
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <form method="POST">
-                    <div class="modal-header bg-primary text-white">
+                    <div class="modal-header">
                         <h5 class="modal-title" id="addCustomerModalLabel">Add New Customer</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -518,9 +265,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_customer'])) {
             <div class="modal-content">
                 <form method="POST">
                     <input type="hidden" name="customer_id" id="editCustomerId">
-                    <div class="modal-header bg-primary text-white">
+                    <div class="modal-header">
                         <h5 class="modal-title" id="editCustomerModalLabel">Edit Customer</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
@@ -549,29 +296,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_customer'])) {
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Edit modal functionality
-        document.querySelectorAll('.edit-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                document.getElementById('editCustomerId').value = button.dataset.id;
-                document.getElementById('editName').value = button.dataset.name;
-                document.getElementById('editEmail').value = button.dataset.email;
-                document.getElementById('editPhone').value = button.dataset.phone;
-                document.getElementById('editAddress').value = button.dataset.address;
-            });
-        });
-        
-        // Auto-dismiss alerts after 5 seconds
-        const alerts = document.querySelectorAll('.alert');
-        alerts.forEach(alert => {
-            setTimeout(() => {
-                const bsAlert = new bootstrap.Alert(alert);
-                bsAlert.close();
-            }, 5000);
-        });
-    });
-    </script>
+    <?php include 'includes/scripts.php'; ?>
+    <script src="assets/js/pages/customers.js"></script>
 </body>
 </html>
